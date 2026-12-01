@@ -3,6 +3,7 @@ from pathlib import Path
 from src.network import P2PNetwork
 from src.validator import NetworkValidator
 from src.algorithms.flooding import flooding
+from src.algorithms.random_walk import random_walk
 
 def main():
     config_path = (
@@ -43,7 +44,22 @@ def main():
             f"Recursos: {network.get_resources(node_id)}"
         )
 
-    print("\nBUSCA POR FLOODING")
+    print("\nALGORITMOS DISPONÍVEIS")
+    print("1 - Flooding")
+    print("2 - Random Walk")
+
+    option = input("Escolha o algoritmo: ").strip()
+
+    algorithms = {
+        "1": flooding,
+        "2": random_walk
+    }
+
+    if option not in algorithms:
+        print("Algoritmo inválido!")
+        return
+
+    algorithm = algorithms[option]
 
     node_id = input("Nó de origem: ").strip()
     resource_id = input("Recurso procurado: ").strip()
@@ -51,7 +67,7 @@ def main():
     try:
         ttl = int(input("TTL: "))
 
-        result = flooding(
+        result = algorithm(
             network,
             node_id,
             resource_id,
