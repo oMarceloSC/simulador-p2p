@@ -21,3 +21,6 @@ Thumbs.db
 
 # Variáveis de ambiente
 .env
+
+.pytest_cache/
+.pytest_tmp/
