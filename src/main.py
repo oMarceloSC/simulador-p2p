@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from src.network import P2PNetwork
+from src.validator import NetworkValidator
 
 
 def main():
@@ -14,6 +15,20 @@ def main():
     network = P2PNetwork.from_json(config_path)
 
     print("SIMULADOR DE BUSCA EM REDES P2P")
+
+    validator = NetworkValidator(network)
+
+    print("\nVALIDAÇÃO DA REDE")
+
+    if not validator.validate():
+        print("Configuração inválida!")
+
+        for error in validator.get_errors():
+            print(f"- {error}")
+
+        return
+
+    print("Configuração válida!")
 
     print(f"\nQuantidade de nós: {network.num_nodes}")
     print(f"Quantidade de arestas: {network.get_num_edges()}")
