@@ -1,9 +1,8 @@
-
 from pathlib import Path
 
 from src.network import P2PNetwork
 from src.validator import NetworkValidator
-
+from src.algorithms.flooding import flooding
 
 def main():
     config_path = (
@@ -44,9 +43,28 @@ def main():
             f"Recursos: {network.get_resources(node_id)}"
         )
 
-    print("\nTESTE DE RECURSOS")
-    print(f"n1 possui r1? {network.has_resource('n1', 'r1')}")
-    print(f"n1 possui r5? {network.has_resource('n1', 'r5')}")
+    print("\nBUSCA POR FLOODING")
+
+    node_id = input("Nó de origem: ").strip()
+    resource_id = input("Recurso procurado: ").strip()
+
+    try:
+        ttl = int(input("TTL: "))
+
+        result = flooding(
+            network,
+            node_id,
+            resource_id,
+            ttl
+        )
+
+        print("\nRESULTADO DA BUSCA")
+
+        for key, value in result.items():
+            print(f"{key}: {value}")
+
+    except ValueError as error:
+        print(f"Erro: {error}")
 
 
 if __name__ == "__main__":
